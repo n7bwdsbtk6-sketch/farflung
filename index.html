@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farflung</title>
+<meta name="description" content="Seven prompts. Rarer answers fly farther.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<button id="mute" class="small" type="button">Sound: on</button>
+
+<main>
+  <section id="home">
+    <header>
+      <h1>Farflung</h1>
+      <p>Seven prompts, 25 seconds each. Rarer answers fly farther.</p>
+    </header>
+    <div class="dock">
+      <button id="start" class="big" type="button">Launch</button>
+      <p id="best"></p>
+      <details>
+        <summary>How to play</summary>
+        <p>Type any correct answer to the prompt. Obvious ones barely leave orbit; obscure ones can take you 100 light-years. A wrong guess costs only time, so keep trying until the clock runs out.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="play" hidden>
+    <div class="hud"><span id="count"></span><span><b id="dist">0</b> light-years</span></div>
+    <div class="dock panel">
+      <div class="timer"><i id="bar"></i></div>
+      <h2 id="prompt"></h2>
+      <form id="form" autocomplete="off">
+        <input id="answer" aria-labelledby="prompt" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="60">
+        <button type="submit">Fire</button>
+      </form>
+      <p id="hint" aria-live="polite"></p>
+      <div id="result" hidden>
+        <p id="tier" aria-live="polite"></p>
+        <p id="detail"></p>
+        <button id="next" type="button">Next prompt</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="panel report">
+      <h2><b id="total"></b> light-years</h2>
+      <p id="landmark"></p>
+      <ol id="log"></ol>
+      <div class="row">
+        <button id="again" type="button">Fly again</button>
+        <button id="share" type="button">Copy result</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
