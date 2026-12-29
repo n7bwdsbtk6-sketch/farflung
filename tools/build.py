@@ -78,22 +78,6 @@ for prompt, text in STATE_SETS.items():
     assert len(found) == len(wanted), prompt
     add("states", prompt, found)
 
-# ---- Elements
-elements = [{"names": [n] + ([ELEMENT_ALIASES[n]] if n in ELEMENT_ALIASES else []),
-             "title": "Mercury (element)" if n == "Mercury" else n, "obvious": n in OBVIOUS_ELEMENTS, "z": z}
-            for z, n in enumerate(ELEMENTS, 1)]
-by_z = lambda *zs: [e for e in elements if e["z"] in zs]
-add("elements", "Name a chemical element", elements)
-add("elements", "Name a chemical element that starts with C", starting(elements, "C"))
-add("elements", "Name a chemical element that starts with T", starting(elements, "T"))
-add("elements", "Name an element with a one-letter symbol", by_z(1, 5, 6, 7, 8, 9, 15, 16, 19, 23, 39, 53, 74, 92))
-add("elements", "Name an element that is a gas at room temperature", by_z(1, 2, 7, 8, 9, 10, 17, 18, 36, 54, 86))
-add("elements", "Name an element named after a person", by_z(62, 64, 96, 99, 100, 101, 102, 103, 104, 106, 107, 109, 111, 112, 114, 118))
-add("elements", "Name an element whose name doesn't end in -ium", [e for e in elements if not all(n.endswith("ium") for n in e["names"])])
-add("elements", "Name an element with no stable form (always radioactive)", by_z(43, 61, *range(83, 119)))
-add("elements", "Name one of the first 20 elements on the periodic table", by_z(*range(1, 21)))
-add("elements", "Name a transition metal", by_z(*range(21, 31), *range(39, 49), 57, *range(71, 81), 89, *range(103, 113)))
-
 # ---- Animals
 A = {k: entries(v) for k, v in ANIMALS.items()}
 A["bird"] = [b for b in A["bird"] if b["names"][0] != "Budgerigar"]
@@ -117,6 +101,19 @@ for prompt, text in FILMS.items():
     items = entries(text)
     for i in items: i["film"] = True
     add("films", prompt, items)
+
+# ---- Pop culture
+for prompt, text in POP.items():
+    items = entries(text)
+    if "Oscar" in prompt or "Sexiest" in prompt:  # surnames are enough for actors, unless two share one
+        last = [i["names"][0].replace(" Jr.", "").split()[-1] for i in items]
+        for i, name in zip(items, last):
+            if last.count(name) == 1: i["names"].append(name.lower())
+    add("pop", prompt, items)
+for prompt, text in POP_RANKED.items():
+    items = entries(text)
+    for n, i in enumerate(items): i["rank"] = n  # best known first, no page views needed
+    add("pop", prompt, items)
 
 # ---- Page titles and views from Wikipedia
 AGENT = {"User-Agent": "trivia-list-builder/1.0"}
@@ -176,6 +173,7 @@ wanted = set()
 for prompts in TOPICS.values():
     for _, items in prompts:
         for i in items:
+            if "rank" in i: continue
             i["try"] = [i["title"]] if i["title"] else [i["names"][0] + " (film)", i["names"][0]] if i.get("film") else [i["names"][0]]
             wanted.update(i["try"])
 CACHE = TMP / "titles.json"
@@ -191,19 +189,20 @@ problems = set()
 for prompts in TOPICS.values():
     for _, items in prompts:
         for i in items:
+            if "rank" in i: continue
             i["page"] = next((found[t] for t in i["try"] if found[t]), None)
             if not i["page"]: problems.add(i["names"][0])
 if problems:
     sys.exit("No usable Wikipedia page for: " + ", ".join(sorted(problems)) + "\nAdd one after @ in lists.py.")
-views = count_views({i["page"] for prompts in TOPICS.values() for _, items in prompts for i in items})
+views = count_views({i["page"] for prompts in TOPICS.values() for _, items in prompts for i in items if "rank" not in i})
 for prompts in TOPICS.values():
     for _, items in prompts:
-        for i in items: i["views"] = views[i["page"]]
+        for i in items: i["views"] = -i["rank"] if "rank" in i else views[i["page"]]
 if "--pages" in sys.argv:
     for prompts in TOPICS.values():
         for _, items in prompts:
             for i in items:
-                if i["page"].lower() not in [n.lower() for n in i["names"]]: print(i["names"][0], "->", i["page"])
+                if "rank" not in i and i["page"].lower() not in [n.lower() for n in i["names"]]: print(i["names"][0], "->", i["page"])
 
 # ---- Real names that no prompt uses, so the game won't read them as typos ("Australia" for "Austria")
 used = {n for prompts in TOPICS.values() for _, items in prompts for i in items for n in i["names"]}
