@@ -45,6 +45,7 @@ input { flex: 1; min-width: 0; font: 26px VT323, monospace; padding: 8px 12px; c
 #log li { display: grid; grid-template-columns: 1fr auto; gap: 0 14px; padding: 8px 0; border-top: 2px solid #3a2c74; }
 #log small { font-size: 19px; color: var(--dim); }
 #log small { grid-column: 1 / -1; overflow-wrap: anywhere; }
+#log .typo { color: var(--amber); }
 .row { display: flex; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 860px) { #end { padding-top: 68px; } }
 @media (max-height: 640px) { h1 { margin-top: 4vh; font-size: 56px; } }

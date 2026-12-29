@@ -43,18 +43,28 @@ function distance(a, b) {
   return d[a.length][b.length];
 }
 
+const typosAllowed = n => n < 4 ? 0 : n < 6 ? 1 : n < 9 ? 2 : n < 14 ? 3 : 4;
+const numbers = s => (s.match(/\d+|\b[ivx]+\b/g) || []).join(" ");
+const singulars = s => [s.replace(/ies$/, "y"), s.replace(/ves$/, "f"), s.replace(/es$/, ""), s.replace(/s$/, "")];
+
 function match(q, text) {
   const guess = clean(text);
   if (q.index.has(guess)) return q.index.get(guess);
-  // Numbered titles must be exact, or "Henry VII" would pass as "Henry VIII"
-  // and a real answer to another prompt isn't a typo: "Australia" must not pass as "Austria"
-  if (known.has(guess) || guess.length < 5 || /\d|\b[ivx]+\b/.test(guess)) return null;
-  let best = guess.length >= 9 ? 2 : 1, found = null;
+  // A real answer to another prompt isn't a typo: "Australia" must not pass as "Austria"
+  if (known.has(guess)) return null;
+  if (guess.length > 3) for (const one of singulars(guess)) {
+    if (q.index.has(one)) return q.index.get(one);
+    if (one !== guess && known.has(one)) return null;
+  }
+  let best = typosAllowed(guess.length), found = null;
   for (const [key, item] of q.index) {
-    if (key.length < 5) continue;
+    const limit = Math.min(best, typosAllowed(key.length));
+    if (!limit || Math.abs(key.length - guess.length) > limit) continue;
+    if (numbers(key) !== numbers(guess)) continue; // "Toy Story 6" is not "Toy Story 5"
     const n = distance(guess, key);
-    if (n < best || (n === best && !found)) { best = n; found = item; }
-    else if (n === best && found !== item) found = { tie: true };
+    if (n > limit || (n > 1 && key[0] !== guess[0])) continue; // two or more slips need the right first letter
+    if (n < best || !found) { best = n; found = item; }
+    else if (found !== item) found = { tie: true };
   }
   return found && !found.tie ? found : null;
 }
@@ -134,20 +144,20 @@ function ask() {
   deadline = performance.now() + SECONDS * 1000; live = true;
   $("answer").focus();
 }
-function finish(item) {
+function finish(item, typo = "") { // typo: what the player typed, if it was forgiven
   live = false;
   const points = item ? item.points : 0, tier = TIERS[points], q = flight[round];
   const others = q.list.filter(a => a !== item), most = Math.max(...others.map(a => a.points));
   const top = others.filter(a => a.points === most), rare = top[Math.floor(Math.random() * top.length)].name;
   total += points;
-  log.push({ prompt: q.prompt, name: item ? item.name : "No answer", points, rare, misses });
+  log.push({ prompt: q.prompt, name: item ? item.name : "No answer", points, rare, misses, typo });
   markSeen(q);
   $("dist").textContent = total;
   $("form").hidden = $("hint").hidden = true; $("result").hidden = false;
   $("tier").textContent = item ? `${tier.name}: +${points} light-years` : "Out of time";
   $("tier").style.color = tier.color;
-  $("detail").textContent = points === 100 ? `${item.name} is as rare as it gets.`
-    : item ? `You said ${item.name}. ${rare} would have gone ${most}.` : `${rare} would have gone ${most}.`;
+  $("detail").textContent = points === 100 ? `${typo ? `We took "${typo}" as ${item.name}, which` : item.name} is as rare as it gets.`
+    : item ? `${typo ? `We took "${typo}" as` : "You said"} ${item.name}. ${rare} would have gone ${most}.` : `${rare} would have gone ${most}.`;
   $("next").textContent = round + 1 < flight.length ? "Next prompt" : "See your flight";
   setTimeout(() => $("next").focus(), 350); // so the Enter that submitted doesn't also skip ahead
   points ? beep(330, 440, 440 + points * 5) : beep(200, 140);
@@ -166,6 +176,7 @@ function end() {
     const add = (tag, text) => { const e = document.createElement(tag); e.textContent = text; li.append(e); return e; };
     add("span", r.name); add("b", `+${r.points}`).style.color = TIERS[r.points].color;
     add("small", r.points === 100 ? r.prompt : `${r.prompt}. Rarer: ${r.rare}`);
+    if (r.typo) add("small", `Typo accepted: you typed "${r.typo}"`).className = "typo";
     if (r.misses.length) add("small", `Not accepted: ${r.misses.join(", ")}`);
     return li;
   }));
@@ -182,7 +193,7 @@ function share() {
 }
 function feedback() {
   copy("feedback", "Farflung feedback\n" + log.map(r =>
-    `\n${r.prompt}\n  Scored: ${r.name} (${r.points})` + (r.misses.length ? `\n  Not accepted: ${r.misses.join(", ")}` : "")).join("\n")
+    `\n${r.prompt}\n  Scored: ${r.name} (${r.points})${r.typo ? `, typed as "${r.typo}"` : ""}` + (r.misses.length ? `\n  Not accepted: ${r.misses.join(", ")}` : "")).join("\n")
     + "\n\nWhich of these should have counted, or scored differently?\n");
 }
 
@@ -192,7 +203,7 @@ $("form").addEventListener("submit", e => {
   if (!live || !text) return;
   if (performance.now() >= deadline) return finish(null);
   const item = match(flight[round], text);
-  if (item) return finish(item);
+  if (item) return finish(item, flight[round].index.has(clean(text)) ? "" : text);
   if (!misses.includes(text)) misses.push(text);
   $("hint").textContent = `"${text}" isn't on the list. Try another.`;
   $("answer").select(); beep(160);

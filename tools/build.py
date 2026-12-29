@@ -207,7 +207,7 @@ if "--pages" in sys.argv:
 
 # ---- Real names that no prompt uses, so the game won't read them as typos ("Australia" for "Austria")
 used = {n for prompts in TOPICS.values() for _, items in prompts for i in items for n in i["names"]}
-spare = sorted({n for i in every + states + all_animals for n in i["names"]} - used)
+spare = sorted({n for i in every + states + all_animals + entries(LOOKALIKES) for n in i["names"]} - used)
 (ROOT / "questions" / "other-names.js").write_text(
     "// Made by tools/build.py: real names that aren't an answer to any prompt.\n"
     f"window.OTHER_NAMES = {json.dumps(spare, ensure_ascii=False)};\n", encoding="utf-8")
