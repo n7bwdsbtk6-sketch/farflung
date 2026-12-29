@@ -1,0 +1,2 @@
+// Made by tools/build.py: real names that aren't an answer to any prompt.
+window.OTHER_NAMES = ["Australia", "Black widow", "Colorado", "Harvestman", "Hawaii", "Jumping spider", "Kansas", "Leech", "Millipede", "Mite", "Oregon", "Tarantula", "Tardigrade", "Texas", "Tick", "Triops", "Utah", "Velvet worm", "Wolf spider", "Woodlouse", "Worm", "Wyoming", "black widow spider", "earthworm", "pill bug", "water bear"];

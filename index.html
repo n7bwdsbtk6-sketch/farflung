@@ -18,11 +18,13 @@
       <p>Seven prompts, 25 seconds each. Rarer answers fly farther.</p>
     </header>
     <div class="dock">
-      <button id="start" class="big" type="button">Launch</button>
+      <button id="start" class="big" type="button">Fly today's seven</button>
+      <button id="random" class="quiet" type="button">Fly a random seven</button>
       <p id="best"></p>
       <details>
         <summary>How to play</summary>
         <p>Type any correct answer to the prompt. Obvious ones barely leave orbit; obscure ones can take you 100 light-years. A wrong guess costs only time, so keep trying until the clock runs out.</p>
+        <p>Everyone gets the same seven each day. A random flight picks prompts you haven't tried yet.</p>
       </details>
     </div>
   </section>
@@ -51,13 +53,21 @@
       <p id="landmark"></p>
       <ol id="log"></ol>
       <div class="row">
-        <button id="again" type="button">Fly again</button>
-        <button id="share" type="button">Copy result</button>
+        <button id="again" type="button">Fly a random seven</button>
+        <button id="share" class="quiet" type="button">Copy result</button>
+        <button id="feedback" class="quiet" type="button">Copy feedback</button>
       </div>
+      <p class="note"><span id="seen"></span> Was a good answer rejected? Copy the feedback and send it to whoever shared the game with you.</p>
     </div>
   </section>
 </main>
-<script src="questions.js"></script>
+<script src="questions/countries.js"></script>
+<script src="questions/states.js"></script>
+<script src="questions/elements.js"></script>
+<script src="questions/animals.js"></script>
+<script src="questions/films.js"></script>
+<script src="questions/classics.js"></script>
+<script src="questions/other-names.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

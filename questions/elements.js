@@ -1,0 +1,71 @@
+// Made by tools/build.py. Edit tools/lists.py and run it again rather than changing this file.
+(window.QUESTIONS ||= []).push(
+  { topic: "elements", prompt: "Name a chemical element", answers: {
+    10: ["Gold", "Silver", "Iron", "Hydrogen", "Oxygen", "Helium", "Carbon", "Aluminium=aluminum", "Mercury", "Copper", "Lead", "Tin", "Platinum", "Sulfur=sulphur"],
+    30: ["Potassium", "Silicon", "Lithium", "Uranium", "Titanium", "Sodium", "Nitrogen", "Zinc", "Nickel", "Magnesium", "Chlorine", "Calcium", "Neon", "Tungsten=wolfram", "Antimony", "Cobalt", "Oganesson", "Plutonium", "Bismuth", "Radium", "Arsenic"],
+    60: ["Chromium", "Selenium", "Xenon", "Phosphorus", "Palladium", "Manganese", "Iodine", "Polonium", "Boron", "Caesium=cesium", "Radon", "Technetium", "Gallium", "Iridium", "Osmium", "Beryllium", "Molybdenum", "Bromine", "Fluorine", "Zirconium", "Vanadium", "Niobium", "Astatine", "Cadmium", "Germanium", "Yttrium", "Argon", "Promethium", "Thallium", "Ruthenium"],
+    85: ["Tennessine", "Tellurium", "Tantalum", "Einsteinium", "Rhodium", "Thorium", "Strontium", "Francium", "Moscovium", "Californium", "Lutetium", "Scandium", "Neodymium", "Rubidium", "Americium", "Krypton", "Gadolinium", "Indium", "Cerium", "Barium", "Lanthanum", "Rhenium", "Curium", "Livermorium", "Neptunium", "Samarium", "Praseodymium"],
+    100: ["Hafnium", "Holmium", "Dysprosium", "Nihonium", "Lawrencium", "Protactinium", "Europium", "Actinium", "Terbium", "Mendelevium", "Flerovium", "Nobelium", "Dubnium", "Fermium", "Roentgenium", "Erbium", "Berkelium", "Meitnerium", "Ytterbium", "Rutherfordium", "Seaborgium", "Thulium", "Darmstadtium", "Copernicium", "Bohrium", "Hassium"],
+  } },
+  { topic: "elements", prompt: "Name a chemical element that starts with C", answers: {
+    10: ["Carbon"],
+    30: ["Copper", "Chlorine", "Calcium"],
+    60: ["Cobalt", "Chromium", "Caesium=cesium"],
+    85: ["Cadmium", "Californium"],
+    100: ["Cerium", "Curium", "Copernicium"],
+  } },
+  { topic: "elements", prompt: "Name a chemical element that starts with T", answers: {
+    10: ["Tin"],
+    30: ["Titanium", "Tungsten"],
+    60: ["Technetium", "Thallium", "Tennessine"],
+    85: ["Tellurium", "Tantalum", "Thorium"],
+    100: ["Terbium", "Thulium"],
+  } },
+  { topic: "elements", prompt: "Name an element with a one-letter symbol", answers: {
+    10: ["Hydrogen", "Oxygen", "Carbon"],
+    30: ["Sulfur=sulphur", "Potassium", "Uranium", "Nitrogen"],
+    60: ["Tungsten=wolfram"],
+    85: ["Phosphorus", "Iodine", "Boron"],
+    100: ["Fluorine", "Vanadium", "Yttrium"],
+  } },
+  { topic: "elements", prompt: "Name an element that is a gas at room temperature", answers: {
+    10: ["Hydrogen", "Oxygen", "Helium"],
+    30: ["Nitrogen", "Chlorine", "Neon"],
+    85: ["Xenon", "Radon", "Fluorine"],
+    100: ["Argon", "Krypton"],
+  } },
+  { topic: "elements", prompt: "Name an element named after a person", answers: {
+    10: ["Oganesson", "Einsteinium"],
+    30: ["Gadolinium", "Curium", "Samarium"],
+    60: ["Lawrencium", "Mendelevium", "Flerovium", "Nobelium"],
+    85: ["Fermium", "Roentgenium", "Meitnerium"],
+    100: ["Rutherfordium", "Seaborgium", "Copernicium", "Bohrium"],
+  } },
+  { topic: "elements", prompt: "Name an element whose name doesn't end in -ium", answers: {
+    10: ["Gold", "Silver", "Iron", "Hydrogen", "Oxygen", "Carbon"],
+    30: ["Aluminium=aluminum", "Mercury", "Copper", "Lead", "Tin", "Platinum", "Sulfur=sulphur", "Silicon", "Nitrogen", "Zinc", "Nickel", "Chlorine", "Neon"],
+    60: ["Tungsten=wolfram", "Antimony", "Cobalt"],
+    85: ["Oganesson", "Bismuth", "Arsenic", "Xenon", "Phosphorus", "Manganese", "Iodine", "Boron", "Radon"],
+    100: ["Molybdenum", "Bromine", "Fluorine", "Astatine", "Argon", "Tennessine", "Tantalum", "Krypton", "Lanthanum"],
+  } },
+  { topic: "elements", prompt: "Name an element with no stable form (always radioactive)", answers: {
+    10: ["Uranium", "Oganesson", "Plutonium", "Bismuth", "Radium"],
+    30: ["Polonium", "Radon", "Technetium", "Astatine", "Promethium", "Tennessine"],
+    60: ["Einsteinium", "Thorium", "Francium", "Moscovium", "Californium", "Americium", "Curium", "Livermorium", "Neptunium", "Nihonium"],
+    85: ["Lawrencium", "Protactinium", "Actinium", "Mendelevium", "Flerovium", "Nobelium", "Dubnium", "Fermium", "Roentgenium"],
+    100: ["Berkelium", "Meitnerium", "Rutherfordium", "Seaborgium", "Darmstadtium", "Copernicium", "Bohrium", "Hassium"],
+  } },
+  { topic: "elements", prompt: "Name one of the first 20 elements on the periodic table", answers: {
+    10: ["Hydrogen", "Oxygen", "Helium", "Carbon"],
+    30: ["Aluminium=aluminum", "Sulfur=sulphur", "Potassium", "Silicon", "Lithium", "Sodium", "Nitrogen", "Magnesium", "Chlorine", "Calcium", "Neon"],
+    85: ["Phosphorus"],
+    100: ["Boron", "Beryllium", "Fluorine", "Argon"],
+  } },
+  { topic: "elements", prompt: "Name a transition metal", answers: {
+    10: ["Gold", "Silver", "Iron", "Mercury", "Copper"],
+    30: ["Platinum", "Titanium", "Zinc", "Nickel", "Tungsten=wolfram", "Cobalt", "Chromium", "Palladium"],
+    60: ["Manganese", "Technetium", "Iridium", "Osmium", "Molybdenum", "Zirconium", "Vanadium", "Niobium", "Cadmium", "Yttrium"],
+    85: ["Ruthenium", "Tantalum", "Rhodium", "Lutetium", "Scandium", "Lanthanum", "Rhenium", "Hafnium", "Lawrencium", "Actinium"],
+    100: ["Dubnium", "Roentgenium", "Meitnerium", "Rutherfordium", "Seaborgium", "Darmstadtium", "Copernicium", "Bohrium", "Hassium"],
+  } },
+);

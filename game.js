@@ -1,5 +1,5 @@
 "use strict";
-const SECONDS = 25;
+const SECONDS = 25, FLIGHT = 7;
 const TIERS = {
   0:   { name: "Lost signal",  color: "#b9abde", icon: "⬛" },
   10:  { name: "Low orbit",    color: "#f6efff", icon: "⬜" },
@@ -16,17 +16,20 @@ const STARS = [[4, "Proxima Centauri"], [9, "Sirius"], [25, "Vega"], [37, "Arctu
 const clean = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
   .replace(/&/g, " and ").replace(/['’.]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/^(the|a) (?=.)/, "");
 
+const known = new Set(); // every answer in the game, whichever prompt it belongs to
 const GAME = QUESTIONS.map(q => {
   const index = new Map(), list = [];
   for (const [pts, text] of Object.entries(q.answers))
-    for (const entry of text.split(",")) {
+    for (const entry of Array.isArray(text) ? text : text.split(",")) {
       const names = entry.split("=").map(s => s.trim());
       const item = { name: names[0], points: +pts };
       list.push(item);
-      for (const n of names) index.set(clean(n), item);
+      for (const n of names) { index.set(clean(n), item); known.add(clean(n)); }
     }
-  return { prompt: q.prompt, index, list };
+  return { topic: q.topic, prompt: q.prompt, index, list };
 });
+
+for (const n of window.OTHER_NAMES || []) known.add(clean(n));
 
 // Edit distance where swapping two neighbouring letters counts as one slip
 function distance(a, b) {
@@ -44,7 +47,8 @@ function match(q, text) {
   const guess = clean(text);
   if (q.index.has(guess)) return q.index.get(guess);
   // Numbered titles must be exact, or "Henry VII" would pass as "Henry VIII"
-  if (guess.length < 5 || /\d|\b[ivx]+\b/.test(guess)) return null;
+  // and a real answer to another prompt isn't a typo: "Australia" must not pass as "Austria"
+  if (known.has(guess) || guess.length < 5 || /\d|\b[ivx]+\b/.test(guess)) return null;
   let best = guess.length >= 9 ? 2 : 1, found = null;
   for (const [key, item] of q.index) {
     if (key.length < 5) continue;
@@ -55,9 +59,49 @@ function match(q, text) {
   return found && !found.tie ? found : null;
 }
 
+/* ---------- Choosing prompts ---------- */
+const store = {
+  get(key, fallback) { try { return JSON.parse(localStorage.getItem("farflung-" + key)) ?? fallback; } catch { return fallback; } },
+  set(key, value) { try { localStorage.setItem("farflung-" + key, JSON.stringify(value)); } catch {} },
+};
+function shuffle(list, random) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function seeded(seed) { // the same seed gives everyone the same order
+  return () => {
+    seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+// Deal prompts one topic at a time so a flight is never all films
+function deal(prompts, random) {
+  const topics = shuffle([...new Set(prompts.map(q => q.topic))], random)
+    .map(t => shuffle(prompts.filter(q => q.topic === t), random));
+  const out = [];
+  while (topics.some(t => t.length)) for (const t of topics) if (t.length) out.push(t.pop());
+  return out;
+}
+function dailyFlight(date = new Date()) {
+  const day = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 864e5);
+  const days = Math.floor(GAME.length / FLIGHT); // days before the prompts are reshuffled
+  const at = day % days * FLIGHT;
+  return deal(GAME, seeded(Math.floor(day / days))).slice(at, at + FLIGHT);
+}
+function randomFlight() { // prompts this player hasn't seen come first
+  const seen = new Set(store.get("seen", []));
+  const fresh = GAME.filter(q => !seen.has(q.prompt)), old = GAME.filter(q => seen.has(q.prompt));
+  return [...deal(fresh, Math.random), ...shuffle(old, Math.random)].slice(0, FLIGHT);
+}
+function markSeen(q) { store.set("seen", [...new Set([...store.get("seen", []), q.prompt])]); }
+const seenCount = () => { const s = new Set(store.get("seen", [])); return GAME.filter(q => s.has(q.prompt)).length; };
+
 /* ---------- Sound ---------- */
 let audio, muted = false;
-try { muted = localStorage.getItem("farflung-muted") === "1"; } catch {}
+muted = store.get("muted", 0) === 1;
 function beep(...notes) {
   if (muted) return;
   try {
@@ -73,46 +117,46 @@ function beep(...notes) {
 
 /* ---------- Game flow ---------- */
 const $ = id => document.getElementById(id);
-let round = 0, total = 0, log = [], deadline = 0, live = false;
+let round = 0, total = 0, log = [], misses = [], flight = [], daily = true, deadline = 0, live = false;
 
 function show(id) { for (const s of ["home", "play", "end"]) $(s).hidden = s !== id; scrollTo(0, 0); }
-function best(save) {
-  try {
-    if (save !== undefined) localStorage.setItem("farflung-best", save);
-    return +localStorage.getItem("farflung-best") || 0;
-  } catch { return 0; }
+const best = () => store.get("best", 0);
+function start(isDaily) {
+  daily = isDaily; flight = daily ? dailyFlight() : randomFlight();
+  round = total = 0; log = []; show("play"); ask(); beep(220, 330, 440);
 }
-function start() { round = total = 0; log = []; show("play"); ask(); beep(220, 330, 440); }
 function ask() {
-  $("count").textContent = `Prompt ${round + 1} of ${GAME.length}`;
+  $("count").textContent = `Prompt ${round + 1} of ${flight.length}`;
   $("dist").textContent = total;
-  $("prompt").textContent = GAME[round].prompt;
-  $("answer").value = ""; $("hint").textContent = "";
+  $("prompt").textContent = flight[round].prompt;
+  misses = []; $("answer").value = ""; $("hint").textContent = "";
   $("form").hidden = $("hint").hidden = false; $("result").hidden = true;
   deadline = performance.now() + SECONDS * 1000; live = true;
   $("answer").focus();
 }
 function finish(item) {
   live = false;
-  const points = item ? item.points : 0, tier = TIERS[points], q = GAME[round];
-  const top = q.list.filter(a => a.points === 100 && a !== item);
-  const rare = top[Math.floor(Math.random() * top.length)].name;
+  const points = item ? item.points : 0, tier = TIERS[points], q = flight[round];
+  const others = q.list.filter(a => a !== item), most = Math.max(...others.map(a => a.points));
+  const top = others.filter(a => a.points === most), rare = top[Math.floor(Math.random() * top.length)].name;
   total += points;
-  log.push({ prompt: q.prompt, name: item ? item.name : "No answer", points, rare });
+  log.push({ prompt: q.prompt, name: item ? item.name : "No answer", points, rare, misses });
+  markSeen(q);
   $("dist").textContent = total;
   $("form").hidden = $("hint").hidden = true; $("result").hidden = false;
   $("tier").textContent = item ? `${tier.name}: +${points} light-years` : "Out of time";
   $("tier").style.color = tier.color;
   $("detail").textContent = points === 100 ? `${item.name} is as rare as it gets.`
-    : item ? `You said ${item.name}. ${rare} would have gone 100.` : `${rare} would have gone 100.`;
-  $("next").textContent = round + 1 < GAME.length ? "Next prompt" : "See your flight";
+    : item ? `You said ${item.name}. ${rare} would have gone ${most}.` : `${rare} would have gone ${most}.`;
+  $("next").textContent = round + 1 < flight.length ? "Next prompt" : "See your flight";
   setTimeout(() => $("next").focus(), 350); // so the Enter that submitted doesn't also skip ahead
   points ? beep(330, 440, 440 + points * 5) : beep(200, 140);
 }
 function end() {
   show("end");
   const old = best();
-  if (total > old) best(total);
+  if (total > old) store.set("best", total);
+  $("seen").textContent = `You've tried ${seenCount()} of ${GAME.length} prompts.`;
   $("total").textContent = total;
   const star = STARS.filter(s => s[0] <= total).pop();
   $("landmark").textContent = (star ? `Far enough to pass ${star[1]}.` : "Still on the launch pad.")
@@ -122,14 +166,24 @@ function end() {
     const add = (tag, text) => { const e = document.createElement(tag); e.textContent = text; li.append(e); return e; };
     add("span", r.name); add("b", `+${r.points}`).style.color = TIERS[r.points].color;
     add("small", r.points === 100 ? r.prompt : `${r.prompt}. Rarer: ${r.rare}`);
+    if (r.misses.length) add("small", `Not accepted: ${r.misses.join(", ")}`);
     return li;
   }));
-  $("share").textContent = "Copy result";
+  $("share").textContent = "Copy result"; $("feedback").textContent = "Copy feedback";
 }
-async function share() {
-  const text = `Farflung: ${total} light-years\n${log.map(r => TIERS[r.points].icon).join("")}`;
-  try { await navigator.clipboard.writeText(text); $("share").textContent = "Copied"; }
-  catch { prompt("Copy your result:", text); }
+async function copy(button, text) {
+  try { await navigator.clipboard.writeText(text); $(button).textContent = "Copied"; }
+  catch { prompt("Copy this:", text); }
+}
+function share() {
+  const name = daily ? `Farflung, ${new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" })}` : "Farflung, random flight";
+  const link = location.protocol.startsWith("http") ? "\n" + location.origin + location.pathname : "";
+  copy("share", `${name}: ${total} light-years\n${log.map(r => TIERS[r.points].icon).join("")}${link}`);
+}
+function feedback() {
+  copy("feedback", "Farflung feedback\n" + log.map(r =>
+    `\n${r.prompt}\n  Scored: ${r.name} (${r.points})` + (r.misses.length ? `\n  Not accepted: ${r.misses.join(", ")}` : "")).join("\n")
+    + "\n\nWhich of these should have counted, or scored differently?\n");
 }
 
 $("form").addEventListener("submit", e => {
@@ -137,16 +191,19 @@ $("form").addEventListener("submit", e => {
   const text = $("answer").value.trim();
   if (!live || !text) return;
   if (performance.now() >= deadline) return finish(null);
-  const item = match(GAME[round], text);
+  const item = match(flight[round], text);
   if (item) return finish(item);
+  if (!misses.includes(text)) misses.push(text);
   $("hint").textContent = `"${text}" isn't on the list. Try another.`;
   $("answer").select(); beep(160);
 });
-$("start").onclick = $("again").onclick = start;
-$("next").onclick = () => ++round < GAME.length ? ask() : end();
+$("start").onclick = () => start(true);
+$("random").onclick = $("again").onclick = () => start(false);
+$("next").onclick = () => ++round < flight.length ? ask() : end();
 $("share").onclick = share;
+$("feedback").onclick = feedback;
 const label = () => $("mute").textContent = `Sound: ${muted ? "off" : "on"}`;
-$("mute").onclick = () => { muted = !muted; try { localStorage.setItem("farflung-muted", muted ? "1" : "0"); } catch {} label(); };
+$("mute").onclick = () => { muted = !muted; store.set("muted", muted ? 1 : 0); label(); };
 label();
 if (best()) $("best").textContent = `Your best: ${best()} light-years`;
 

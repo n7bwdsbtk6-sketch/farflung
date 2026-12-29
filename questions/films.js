@@ -1,0 +1,73 @@
+// Made by tools/build.py. Edit tools/lists.py and run it again rather than changing this file.
+(window.QUESTIONS ||= []).push(
+  { topic: "films", prompt: "Name a Pixar feature film", answers: {
+    10: ["Toy Story=toy story 1", "Cars=cars 1", "Finding Nemo", "Up"],
+    30: ["Toy Story 5", "The Incredibles=incredibles 1", "Ratatouille", "Incredibles 2", "Hoppers"],
+    60: ["Inside Out 2", "WALL-E=walle", "Monsters, Inc.=monsters incorporated=monster inc", "Toy Story 4", "Coco", "A Bug's Life", "Toy Story 2", "Toy Story 3"],
+    85: ["Soul", "Elemental", "Inside Out=inside out 1", "Lightyear", "Brave", "Elio", "Onward"],
+    100: ["Luca", "Turning Red", "Cars 2", "Finding Dory", "Monsters University", "Cars 3", "The Good Dinosaur"],
+  } },
+  { topic: "films", prompt: "Name a Walt Disney Animation Studios film", answers: {
+    10: ["Frozen", "The Lion King=lion king", "Moana", "Aladdin", "Cinderella", "Hexed", "Zootopia 2", "Zootopia=zootropolis"],
+    30: ["Encanto", "Tarzan", "Frozen 2=frozen ii", "Tangled", "Moana 2", "Beauty and the Beast", "Mulan", "Fantasia", "Big Hero 6", "The Hunchback of Notre Dame", "The Emperor's New Groove"],
+    60: ["The Little Mermaid", "Snow White and the Seven Dwarfs=snow white", "Hercules", "The Jungle Book", "Lilo & Stitch=lilo and stitch", "The Princess and the Frog", "Atlantis: The Lost Empire=atlantis", "Treasure Planet", "Bambi", "Wish", "Raya and the Last Dragon=raya", "The Aristocats", "Pinocchio", "One Hundred and One Dalmatians=101 dalmatians", "Sleeping Beauty", "Pocahontas", "Ralph Breaks the Internet=wreck it ralph 2"],
+    85: ["Wreck-It Ralph", "The Fox and the Hound", "Meet the Robinsons", "Lady and the Tramp", "The Sword in the Stone", "Robin Hood", "Chicken Little", "Brother Bear", "Oliver & Company", "Dinosaur", "The Rescuers", "The Black Cauldron", "Peter Pan", "The Rescuers Down Under", "Alice in Wonderland"],
+    100: ["Strange World", "Bolt", "Dumbo", "The Great Mouse Detective", "Fantasia 2000", "Home on the Range", "The Adventures of Ichabod and Mr. Toad=ichabod and mr toad", "The Three Caballeros", "Winnie the Pooh", "The Many Adventures of Winnie the Pooh", "Fun and Fancy Free", "Saludos Amigos", "Melody Time", "Make Mine Music"],
+  } },
+  { topic: "films", prompt: "Name a DreamWorks Animation film", answers: {
+    10: ["Shrek", "Kung Fu Panda", "How to Train Your Dragon", "Madagascar", "Forgotten Island", "Rise of the Guardians"],
+    30: ["Kung Fu Panda 4", "The Prince of Egypt", "Puss in Boots: The Last Wish=puss in boots 2", "Shrek 2", "Chicken Run", "The Wild Robot", "Shrek Forever After=shrek 4", "Kung Fu Panda 2", "Shrek the Third=shrek 3", "How to Train Your Dragon 2"],
+    60: ["Kung Fu Panda 3", "How to Train Your Dragon: The Hidden World=how to train your dragon 3", "Flushed Away", "Wallace & Gromit: The Curse of the Were-Rabbit=curse of the were rabbit=wallace and gromit", "Shark Tale", "Puss in Boots", "The Bad Guys 2", "The Bad Guys", "The Boss Baby=boss baby", "Dog Man", "The Road to El Dorado=el dorado", "Antz", "Spirit: Stallion of the Cimarron=spirit"],
+    85: ["Megamind", "The Croods", "Madagascar 3: Europe's Most Wanted=madagascar 3", "Madagascar: Escape 2 Africa=madagascar 2=madagascar escape to africa", "Over the Hedge", "Trolls", "Bee Movie", "Monsters vs. Aliens", "Trolls Band Together=trolls 3", "Penguins of Madagascar", "Sinbad: Legend of the Seven Seas=sinbad", "Captain Underpants: The First Epic Movie=captain underpants"],
+    100: ["Home", "The Boss Baby: Family Business=boss baby 2", "The Croods: A New Age=croods 2", "Mr. Peabody & Sherman", "Orion and the Dark", "Turbo", "Joseph: King of Dreams", "Trolls World Tour=trolls 2", "Gabby's Dollhouse: The Movie=gabbys dollhouse", "Abominable", "Ruby Gillman, Teenage Kraken=ruby gillman", "Spirit Untamed"],
+  } },
+  { topic: "films", prompt: "Name a Marvel Cinematic Universe film", answers: {
+    10: ["Avengers: Endgame=endgame", "The Avengers", "Iron Man", "Black Panther", "Avengers: Doomsday=doomsday"],
+    30: ["Spider-Man: Brand New Day=brand new day", "Thunderbolts*=new avengers", "The Fantastic Four: First Steps=fantastic four", "Avengers: Infinity War=infinity war", "Deadpool & Wolverine", "Shang-Chi and the Legend of the Ten Rings=shang chi", "Thor: Love and Thunder=love and thunder"],
+    60: ["Captain America: Brave New World=brave new world", "Spider-Man: No Way Home=no way home", "Avengers: Age of Ultron=age of ultron", "Ant-Man and the Wasp: Quantumania=quantumania", "Doctor Strange in the Multiverse of Madness=doctor strange 2=multiverse of madness", "The Marvels", "Black Widow", "Black Panther: Wakanda Forever=wakanda forever=black panther 2", "Eternals"],
+    85: ["Captain America: Civil War=civil war", "Guardians of the Galaxy Vol. 3=guardians of the galaxy 3", "Thor=thor 1", "Captain America: The Winter Soldier=winter soldier", "Captain America: The First Avenger=captain america", "Thor: Ragnarok=ragnarok", "The Incredible Hulk=hulk", "Spider-Man: Homecoming=homecoming", "Iron Man 2"],
+    100: ["Spider-Man: Far From Home=far from home", "Iron Man 3", "Guardians of the Galaxy", "Captain Marvel", "Ant-Man", "Thor: The Dark World=thor 2", "Ant-Man and the Wasp", "Doctor Strange", "Guardians of the Galaxy Vol. 2=guardians of the galaxy 2"],
+  } },
+  { topic: "films", prompt: "Name a James Bond film", answers: {
+    10: ["Casino Royale", "Skyfall", "Goldfinger"],
+    30: ["No Time to Die", "Spectre", "Quantum of Solace", "The World Is Not Enough", "GoldenEye"],
+    60: ["Die Another Day", "On Her Majesty's Secret Service", "Tomorrow Never Dies", "Never Say Never Again", "Dr. No", "Licence to Kill=license to kill"],
+    85: ["A View to a Kill", "For Your Eyes Only", "From Russia with Love", "The Spy Who Loved Me", "The Living Daylights", "Octopussy"],
+    100: ["Diamonds Are Forever", "Moonraker", "Live and Let Die", "You Only Live Twice", "The Man with the Golden Gun", "Thunderball"],
+  } },
+  { topic: "films", prompt: "Name a Star Wars film", answers: {
+    10: ["Star Wars=a new hope=episode iv=episode 4=star wars a new hope", "Return of the Jedi=episode vi=episode 6", "The Empire Strikes Back=episode v=episode 5"],
+    30: ["The Force Awakens=episode vii=episode 7"],
+    60: ["The Rise of Skywalker=episode ix=episode 9", "The Mandalorian and Grogu=mandalorian", "Rogue One", "The Phantom Menace=episode i=episode 1"],
+    85: ["The Last Jedi=episode viii=episode 8", "Solo=solo a star wars story", "Revenge of the Sith=episode iii=episode 3", "Attack of the Clones=episode ii=episode 2"],
+    100: ["The Clone Wars=clone wars", "The Battle for Endor", "Caravan of Courage=ewok adventure"],
+  } },
+  { topic: "films", prompt: "Name a Studio Ghibli film", answers: {
+    10: ["Spirited Away", "Howl's Moving Castle", "My Neighbor Totoro=totoro=my neighbour totoro"],
+    30: ["The Boy and the Heron", "Grave of the Fireflies", "Princess Mononoke", "Nausicaä of the Valley of the Wind=nausicaa"],
+    60: ["Kiki's Delivery Service=kiki", "Ponyo", "The Wind Rises", "Castle in the Sky=laputa=laputa castle in the sky", "Whisper of the Heart", "Arrietty=the secret world of arrietty=the borrower arrietty", "The Tale of the Princess Kaguya=princess kaguya"],
+    85: ["Porco Rosso", "Tales from Earthsea", "The Cat Returns", "Only Yesterday", "When Marnie Was There"],
+    100: ["Earwig and the Witch", "From Up on Poppy Hill", "Pom Poko", "The Red Turtle", "My Neighbors the Yamadas", "Ocean Waves"],
+  } },
+  { topic: "films", prompt: "Name a film directed by Steven Spielberg", answers: {
+    10: ["Jurassic Park", "E.T. the Extra-Terrestrial=et", "Jaws", "Disclosure Day"],
+    30: ["Schindler's List", "Catch Me If You Can", "Empire of the Sun", "The Fabelmans", "Raiders of the Lost Ark=indiana jones", "Saving Private Ryan", "A.I. Artificial Intelligence=ai"],
+    60: ["Close Encounters of the Third Kind=close encounters", "Hook", "Ready Player One", "Indiana Jones and the Temple of Doom=temple of doom", "Minority Report", "War of the Worlds", "Lincoln", "The Adventures of Tintin=tintin", "Indiana Jones and the Last Crusade=the last crusade"],
+    85: ["Indiana Jones and the Kingdom of the Crystal Skull=kingdom of the crystal skull", "The Lost World: Jurassic Park=the lost world=jurassic park 2", "Bridge of Spies", "The Terminal", "West Side Story", "The Post", "The Color Purple", "Duel", "1941"],
+    100: ["Munich", "Always", "Twilight Zone: The Movie=twilight zone", "War Horse", "Amistad", "The BFG", "The Sugarland Express", "Firelight"],
+  } },
+  { topic: "films", prompt: "Name a film directed by Christopher Nolan", answers: {
+    10: ["Interstellar", "The Dark Knight", "Inception"],
+    30: ["The Odyssey"],
+    60: ["Oppenheimer", "The Prestige", "Tenet", "The Dark Knight Rises"],
+    85: ["Batman Begins", "Memento", "Dunkirk"],
+    100: ["Insomnia", "Following", "Doodlebug"],
+  } },
+  { topic: "films", prompt: "Name a film that won the Oscar for Best Picture", answers: {
+    10: ["The Godfather", "Titanic", "Forrest Gump", "Rocky=rocky 1", "Unforgiven", "Million Dollar Baby", "One Battle After Another", "Oppenheimer", "No Country for Old Men", "The Godfather Part II=godfather 2=godfather part 2", "The Sound of Music", "Gone with the Wind"],
+    30: ["Gladiator", "The Departed", "Everything Everywhere All at Once", "Schindler's List", "The Lord of the Rings: The Return of the King=return of the king=lord of the rings", "Lawrence of Arabia", "Anora", "The Silence of the Lambs=silence of the lambs", "Slumdog Millionaire", "Green Book", "Casablanca", "The Deer Hunter", "American Beauty", "Ben-Hur", "Parasite", "One Flew Over the Cuckoo's Nest", "Braveheart"],
+    60: ["Moonlight", "Crash", "A Beautiful Mind", "The Apartment", "12 Years a Slave=twelve years a slave", "Terms of Endearment", "Oliver!", "Dances with Wolves", "Argo", "Amadeus", "The Shape of Water", "From Here to Eternity", "Spotlight", "Rain Man", "Going My Way", "Midnight Cowboy", "Platoon", "Birdman", "The English Patient", "The King's Speech", "Chariots of Fire", "Kramer vs. Kramer", "CODA", "The Last Emperor", "The French Connection"],
+    85: ["The Sting", "The Hurt Locker", "Chicago", "Gandhi", "My Fair Lady", "The Best Years of Our Lives", "Ordinary People", "It Happened One Night", "Driving Miss Daisy", "Annie Hall", "West Side Story", "The Bridge on the River Kwai", "Shakespeare in Love", "Nomadland", "All Quiet on the Western Front", "All About Eve", "Rebecca", "Out of Africa", "On the Waterfront", "The Artist", "You Can't Take It with You", "In the Heat of the Night"],
+    100: ["Patton", "A Man for All Seasons", "The Greatest Show on Earth", "How Green Was My Valley", "Cimarron", "Marty", "Around the World in 80 Days=around the world in eighty days", "Wings", "Gigi", "Mrs. Miniver", "An American in Paris", "Tom Jones", "Gentleman's Agreement", "All the King's Men", "The Lost Weekend", "Grand Hotel", "Mutiny on the Bounty", "Hamlet", "The Great Ziegfeld", "The Broadway Melody", "Cavalcade", "The Life of Emile Zola"],
+  } },
+);

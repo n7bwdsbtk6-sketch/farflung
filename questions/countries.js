@@ -1,0 +1,73 @@
+// Made by tools/build.py. Edit tools/lists.py and run it again rather than changing this file.
+(window.QUESTIONS ||= []).push(
+  { topic: "countries", prompt: "Name a country in Africa", answers: {
+    10: ["Egypt", "South Africa", "Nigeria", "Kenya", "Morocco", "Ethiopia"],
+    30: ["Ghana", "Madagascar", "Mauritius", "DR Congo=democratic republic of the congo=drc=congo kinshasa", "Tanzania", "Burkina Faso", "Eritrea", "Seychelles", "Somalia", "Algeria"],
+    60: ["Libya", "Sierra Leone", "Zimbabwe", "Eswatini=swaziland", "Cape Verde=cabo verde", "Liberia", "Sudan", "Niger", "Mauritania", "Namibia", "Benin", "Rwanda", "South Sudan", "Uganda"],
+    85: ["Central African Republic=car", "Angola", "Tunisia", "Mali", "Cameroon", "Equatorial Guinea", "Senegal", "Lesotho", "Botswana", "Mozambique", "Ivory Coast=cote d'ivoire", "Zambia"],
+    100: ["Chad", "Djibouti", "Gambia", "Burundi", "Republic of the Congo=congo=congo brazzaville", "Gabon", "Guinea", "São Tomé and Príncipe=sao tome", "Togo", "Comoros", "Malawi", "Guinea-Bissau"],
+  } },
+  { topic: "countries", prompt: "Name a country in Europe", answers: {
+    10: ["United Kingdom=uk=great britain=britain", "Germany", "France", "Spain", "Italy", "Switzerland"],
+    30: ["Russia", "Turkey=turkiye", "Poland", "Finland", "Netherlands=holland", "Ukraine", "Sweden", "Austria", "Norway", "Iceland", "Denmark", "Belgium", "Greece", "Portugal", "Hungary", "Ireland=republic of ireland"],
+    60: ["Serbia", "Kazakhstan", "Georgia", "Czech Republic=czechia", "Romania", "Armenia"],
+    85: ["Malta", "Azerbaijan", "Cyprus", "Albania", "Liechtenstein", "Monaco", "Latvia", "Luxembourg", "Kosovo", "Bosnia and Herzegovina=bosnia", "Lithuania", "Croatia"],
+    100: ["Montenegro", "Estonia", "North Macedonia=macedonia", "Bulgaria", "Belarus", "Moldova", "Slovenia", "Vatican City=vatican=holy see", "Slovakia", "Andorra", "San Marino"],
+  } },
+  { topic: "countries", prompt: "Name a country in Asia", answers: {
+    10: ["India", "China", "Japan", "Egypt", "Russia", "Singapore"],
+    30: ["Israel", "Philippines", "Indonesia", "Turkey=turkiye", "Pakistan", "Vietnam", "Malaysia", "Iran", "North Korea", "Afghanistan", "Thailand", "South Korea", "Saudi Arabia", "Mongolia", "Nepal", "Iraq"],
+    60: ["Maldives", "Taiwan", "Bangladesh", "Kazakhstan", "Sri Lanka", "Georgia"],
+    85: ["United Arab Emirates=uae", "Myanmar=burma", "Uzbekistan", "Armenia", "Palestine", "Syria", "Lebanon", "Azerbaijan", "Cyprus", "Kyrgyzstan", "Jordan", "Turkmenistan"],
+    100: ["Cambodia", "Yemen", "Laos", "Brunei", "Bhutan", "Qatar", "East Timor=timor leste", "Bahrain", "Oman", "Tajikistan", "Kuwait"],
+  } },
+  { topic: "countries", prompt: "Name a country in North America, Central America or the Caribbean", answers: {
+    10: ["United States=usa=us=america=united states of america", "Cuba", "Canada", "Mexico"],
+    30: ["Dominican Republic", "Jamaica", "Haiti", "Costa Rica", "Panama"],
+    60: ["El Salvador", "Trinidad and Tobago=trinidad", "Belize", "Bahamas"],
+    85: ["Nicaragua", "Barbados", "Guatemala", "Saint Lucia=st lucia", "Dominica"],
+    100: ["Grenada", "Honduras", "Saint Kitts and Nevis=st kitts and nevis=st kitts", "Antigua and Barbuda=antigua", "Saint Vincent and the Grenadines=st vincent and the grenadines=st vincent"],
+  } },
+  { topic: "countries", prompt: "Name a country in South America", answers: {
+    10: ["Brazil", "Argentina"],
+    30: ["Colombia", "Chile", "Peru"],
+    60: ["Guyana", "Venezuela"],
+    85: ["Suriname", "Uruguay"],
+    100: ["Bolivia", "Ecuador", "Paraguay"],
+  } },
+  { topic: "countries", prompt: "Name a landlocked country", answers: {
+    10: ["Switzerland", "Afghanistan", "Austria", "Ethiopia", "Mongolia"],
+    30: ["Nepal", "Hungary", "Serbia", "Kazakhstan", "Czech Republic=czechia", "Uzbekistan", "Armenia", "Azerbaijan"],
+    60: ["Burkina Faso", "Liechtenstein", "Luxembourg", "Kosovo", "Kyrgyzstan", "Turkmenistan", "North Macedonia=macedonia", "Laos", "Belarus", "Zimbabwe", "Moldova", "Vatican City=vatican=holy see"],
+    85: ["Bhutan", "Eswatini=swaziland", "Slovakia", "Andorra", "Niger", "Rwanda", "San Marino", "South Sudan", "Tajikistan", "Uganda"],
+    100: ["Central African Republic=car", "Mali", "Bolivia", "Lesotho", "Botswana", "Zambia", "Chad", "Burundi", "Paraguay", "Malawi"],
+  } },
+  { topic: "countries", prompt: "Name an island country", answers: {
+    10: ["United Kingdom=uk=great britain=britain", "Cuba", "Japan", "Singapore", "Philippines", "Indonesia"],
+    30: ["New Zealand", "Iceland", "Dominican Republic", "Ireland=republic of ireland", "Jamaica", "Haiti", "Madagascar", "Maldives"],
+    60: ["Taiwan", "Mauritius", "Sri Lanka", "Malta", "Cyprus", "Seychelles", "Kiribati", "Brunei", "Papua New Guinea", "Trinidad and Tobago=trinidad", "Bahamas", "Tonga"],
+    85: ["Fiji", "Cape Verde=cabo verde", "Nauru", "East Timor=timor leste", "Barbados", "Bahrain", "Vanuatu", "Tuvalu", "Saint Lucia=st lucia", "Palau", "Dominica"],
+    100: ["Grenada", "Samoa", "Saint Kitts and Nevis=st kitts and nevis=st kitts", "Marshall Islands", "São Tomé and Príncipe=sao tome", "Antigua and Barbuda=antigua", "Comoros", "Saint Vincent and the Grenadines=st vincent and the grenadines=st vincent", "Micronesia=federated states of micronesia", "Solomon Islands"],
+  } },
+  { topic: "countries", prompt: "Name a country that starts with M", answers: {
+    10: ["Mexico", "Malaysia"],
+    30: ["Morocco", "Mongolia", "Madagascar", "Maldives"],
+    60: ["Mauritius", "Myanmar", "Malta", "Monaco"],
+    85: ["Montenegro", "macedonia", "Moldova", "Mauritania", "Mali"],
+    100: ["Mozambique", "Marshall Islands", "Malawi", "Micronesia"],
+  } },
+  { topic: "countries", prompt: "Name a country that starts with S", answers: {
+    10: ["Spain", "South Africa", "Switzerland"],
+    30: ["Singapore", "South Korea", "Saudi Arabia", "Sweden", "Serbia"],
+    60: ["Sri Lanka", "Syria", "Seychelles", "Somalia", "Sierra Leone", "Slovenia", "swaziland"],
+    85: ["Suriname", "Slovakia", "Sudan", "San Marino", "South Sudan", "Saint Lucia=st lucia"],
+    100: ["Senegal", "Samoa", "Saint Kitts and Nevis=st kitts and nevis=st kitts", "São Tomé and Príncipe=sao tome", "Saint Vincent and the Grenadines=st vincent and the grenadines=st vincent", "Solomon Islands"],
+  } },
+  { topic: "countries", prompt: "Name a country with exactly four letters", answers: {
+    10: ["Cuba"],
+    30: ["Iran", "Iraq", "Peru"],
+    60: ["Laos"],
+    85: ["Fiji", "Oman", "Mali"],
+    100: ["Chad", "Togo"],
+  } },
+);

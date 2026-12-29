@@ -1,0 +1,73 @@
+// Made by tools/build.py. Edit tools/lists.py and run it again rather than changing this file.
+(window.QUESTIONS ||= []).push(
+  { topic: "states", prompt: "Name a US state that starts with M", answers: {
+    10: ["Massachusetts"],
+    30: ["Minnesota"],
+    60: ["Michigan", "Missouri"],
+    85: ["Maine", "Montana"],
+    100: ["Maryland", "Mississippi"],
+  } },
+  { topic: "states", prompt: "Name a US state that starts with N", answers: {
+    10: ["New York"],
+    30: ["North Carolina"],
+    60: ["New Jersey", "New Mexico"],
+    85: ["New Hampshire", "Nevada"],
+    100: ["Nebraska", "North Dakota"],
+  } },
+  { topic: "states", prompt: "Name a US state that ends with the letter A", answers: {
+    10: ["California", "Florida", "Alaska"],
+    30: ["Pennsylvania", "Minnesota", "Georgia"],
+    60: ["North Carolina", "Arizona", "Alabama", "Virginia", "Oklahoma", "Louisiana"],
+    85: ["Montana", "Iowa", "Indiana", "West Virginia"],
+    100: ["South Carolina", "Nevada", "Nebraska", "North Dakota", "South Dakota"],
+  } },
+  { topic: "states", prompt: "Name a US state with two words in its name", answers: {
+    10: ["New York"],
+    30: ["North Carolina", "New Jersey"],
+    60: ["New Mexico", "New Hampshire"],
+    85: ["Rhode Island", "West Virginia", "South Carolina"],
+    100: ["North Dakota", "South Dakota"],
+  } },
+  { topic: "states", prompt: "Name a US state capital", answers: {
+    10: ["Boston", "Atlanta", "Austin", "Columbus", "Phoenix", "Nashville"],
+    30: ["Denver", "Richmond", "Honolulu", "Salt Lake City", "Sacramento", "Indianapolis", "Santa Fe", "Albany", "Raleigh"],
+    60: ["Des Moines", "Montgomery", "Boise", "Annapolis", "Juneau", "Charleston", "Providence", "Little Rock", "Baton Rouge", "Madison", "Oklahoma City", "Cheyenne"],
+    85: ["Hartford", "Tallahassee", "Saint Paul=st paul", "Columbia", "Jackson", "Olympia", "Harrisburg", "Carson City", "Trenton", "Lincoln", "Augusta", "Helena"],
+    100: ["Salem", "Lansing", "Springfield", "Bismarck", "Montpelier", "Topeka", "Concord", "Dover", "Frankfort", "Pierre", "Jefferson City"],
+  } },
+  { topic: "states", prompt: "Name a US state that borders Canada", answers: {
+    10: ["Alaska", "Pennsylvania"],
+    30: ["New York", "Minnesota"],
+    60: ["Washington=washington state", "Ohio", "Michigan"],
+    85: ["Maine", "Montana", "Vermont"],
+    100: ["New Hampshire", "Idaho", "North Dakota"],
+  } },
+  { topic: "states", prompt: "Name a US state on the Atlantic coast", answers: {
+    10: ["Florida", "New York"],
+    30: ["Massachusetts", "Georgia"],
+    60: ["North Carolina", "New Jersey", "Connecticut", "Virginia"],
+    85: ["Maine", "Maryland", "New Hampshire"],
+    100: ["Rhode Island", "South Carolina", "Delaware"],
+  } },
+  { topic: "states", prompt: "Name one of the 13 original US states", answers: {
+    10: ["Pennsylvania", "New York"],
+    30: ["Massachusetts", "Georgia"],
+    60: ["North Carolina", "New Jersey", "Connecticut"],
+    85: ["Virginia", "Maryland", "New Hampshire"],
+    100: ["Rhode Island", "South Carolina", "Delaware"],
+  } },
+  { topic: "states", prompt: "Name a US state on the Mississippi River", answers: {
+    10: ["Minnesota"],
+    30: ["Illinois", "Tennessee"],
+    60: ["Wisconsin", "Missouri"],
+    85: ["Louisiana", "Iowa", "Kentucky"],
+    100: ["Arkansas", "Mississippi"],
+  } },
+  { topic: "states", prompt: "Name a US state on one of the Great Lakes", answers: {
+    10: ["Pennsylvania"],
+    30: ["New York"],
+    60: ["Minnesota", "Ohio"],
+    85: ["Michigan", "Illinois"],
+    100: ["Wisconsin", "Indiana"],
+  } },
+);
