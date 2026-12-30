@@ -17,9 +17,10 @@ def parse(entry):
     entry, obvious = entry.strip(), False
     if entry.startswith("!"):
         entry, obvious = entry[1:], True
-    names, _, title = entry.partition("@")
+    extra = entry.startswith("~")
+    names, _, title = entry.lstrip("~").partition("@")
     names = [n.strip() for n in names.split("=")]
-    return {"names": names, "title": title.strip(), "obvious": obvious}
+    return {"names": names, "title": title.strip(), "obvious": obvious, "extra": extra}
 
 def entries(text):
     return [parse(e) for e in text.split(";") if e.strip()]
@@ -226,7 +227,8 @@ for topic, prompts in TOPICS.items():
         ranked = sorted(zip(items, obvious), key=lambda p: (not p[1], p[0]["names"][0] not in familiar, -p[0]["views"]))
         rarest = [i for i, is_obvious in ranked if not is_obvious and i["names"][0] not in capped][-1]
         for n, (i, is_obvious) in enumerate(ranked):
-            share = (n + .5) / len(ranked)
+            full = [not other.get("extra") for other, _ in ranked]  # extras don't move the other answers' scores
+            share = min(1, (sum(full[:n]) + .5) / sum(full))
             points = 10 if is_obvious else next(p for cut, p in CUTS if share < cut)
             if i["names"][0] in capped: points = min(points, 30)
             if i is rarest: points = 100

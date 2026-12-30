@@ -15,11 +15,11 @@
     100: ["Wanz"],
   } },
   { topic: "pop", prompt: "Name a Taylor Swift studio album", answers: {
-    10: ["Red=red taylors version"],
-    30: ["Fearless=fearless taylors version", "Lover", "The Life of a Showgirl=showgirl"],
-    60: ["1989=1989 taylors version", "The Tortured Poets Department=tortured poets=ttpd", "Folklore"],
-    85: ["Reputation=rep", "Midnights", "Speak Now=speak now taylors version", "Taylor Swift=debut"],
-    100: ["Evermore"],
+    10: ["Red"],
+    30: ["Fearless", "Lover", "The Life of a Showgirl=showgirl"],
+    60: ["1989", "The Tortured Poets Department=tortured poets=ttpd", "Folklore"],
+    85: ["Reputation=rep", "Midnights", "Speak Now", "Taylor Swift=debut", "Evermore", "1989 (Taylor's Version)=1989 tv", "Speak Now (Taylor's Version)=speak now tv", "Red (Taylor's Version)=red tv"],
+    100: ["Fearless (Taylor's Version)=fearless tv"],
   } },
   { topic: "pop", prompt: "Name a member of One Direction, BTS or Blackpink", answers: {
     10: ["Harry Styles=harry", "Zayn Malik=zayn"],
