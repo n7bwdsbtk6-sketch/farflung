@@ -3,8 +3,8 @@
 
 Run it with:  python3 tools/build.py
 Each answer is scored by how often its Wikipedia page was read in recent sample hours:
-the most-read answers to a prompt score 10 and the least-read score 100.
-The OBVIOUS and FAMILIAR lists in lists.py take priority over page views."""
+the most-read answers to a prompt score 10, less-read ones 30, 60 or 85, and only the least-read one scores 100.
+The OBVIOUS, FAMILIAR and CAPPED lists in lists.py take priority over page views."""
 import gzip, json, math, multiprocessing, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -212,10 +212,11 @@ spare = sorted({n for i in every + states + all_animals + entries(LOOKALIKES) fo
     f"window.OTHER_NAMES = {json.dumps(spare, ensure_ascii=False)};\n", encoding="utf-8")
 
 # ---- Score and write
-CUTS = [(.12, 10), (.30, 30), (.55, 60), (.78, 85), (1.01, 100)]
+CUTS = [(.12, 10), (.30, 30), (.55, 60), (1.01, 85)]  # the single rarest answer gets 100
 for topic, prompts in TOPICS.items():
     top, familiar = ({n.strip() for n in group.get(topic, "").split(";")} for group in (OBVIOUS, FAMILIAR))
-    unknown = (top | familiar) - {i["names"][0] for _, items in prompts for i in items} - {""}
+    capped = familiar | {n.strip() for n in CAPPED.get(topic, "").split(";")}
+    unknown = (top | capped) - {i["names"][0] for _, items in prompts for i in items} - {""}
     assert not unknown, f"Not an answer in {topic}: {unknown}"
     out = ["// Made by tools/build.py. Edit tools/lists.py and run it again rather than changing this file.",
            "(window.QUESTIONS ||= []).push("]
@@ -223,10 +224,12 @@ for topic, prompts in TOPICS.items():
         tiers = {10: [], 30: [], 60: [], 85: [], 100: []}
         obvious = [i["obvious"] or i["names"][0] in top for i in items]
         ranked = sorted(zip(items, obvious), key=lambda p: (not p[1], p[0]["names"][0] not in familiar, -p[0]["views"]))
+        rarest = [i for i, is_obvious in ranked if not is_obvious and i["names"][0] not in capped][-1]
         for n, (i, is_obvious) in enumerate(ranked):
             share = (n + .5) / len(ranked)
             points = 10 if is_obvious else next(p for cut, p in CUTS if share < cut)
-            if i["names"][0] in familiar: points = min(points, 30)
+            if i["names"][0] in capped: points = min(points, 30)
+            if i is rarest: points = 100
             tiers[points].append("=".join(i["names"]))
         out.append(f"  {{ topic: {json.dumps(topic)}, prompt: {json.dumps(prompt)}, answers: {{")
         out += [f"    {p}: {json.dumps(a, ensure_ascii=False)}," for p, a in tiers.items() if a]
